@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Resume Matches</h2>
+
+{% if selected_job %}
+<h4>Matches for: {{ selected_job.title }} ({{ selected_job.company }})</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Resume File</th>
+            <th>Match Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for resume, score in matches %}
+        <tr>
+            <td>{{ resume.filename }}</td>
+            <td><span class="badge bg-success">{{ score }}%</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Select a job from the Jobs page to see matches.</p>
+{% endif %}
+{% endblock %}
